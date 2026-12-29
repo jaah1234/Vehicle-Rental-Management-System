@@ -1,8 +1,8 @@
 #include<iostream>
+#include<string>
 #include<iomanip>
 #include<fstream>
 using namespace std;
-
 class Vehicle
 {
 	private:
@@ -23,28 +23,97 @@ class Vehicle
 		string getVehicleModel();
 		string getVehicleType();
 		double getRentalPrice();
-		void displayVehicle();
+		void displayVehicle()
+		{
+			cout<<"Vehicle ID: "<<vehicleID<<endl;
+			cout<<"Vehicle Model: "<<vehicleModel<<endl;
+			cout<<"Vehicle Type: "<<vehicleType<<endl;
+			cout<<"Rental price: RM"<<rentPrice<<endl;
+			
+			if (vehicleStatus ==true)
+			{
+				cout<<"Status: Available"<<endl;
+			}
+			else
+			{
+				cout<<"Status: Not Available"<<endl;
+			}
+		}
 		bool checkAvailability();
 		void updateAvailability(bool status);
 };
 
-string getVehicleID()
+string Vehicle::getVehicleID()
 {
 	return vehicleID;
 }
-string getVehicleModel()
+string Vehicle::getVehicleModel()
 {
 	return vehicleModel;
 }
-string getVehicleType()
+string Vehicle::getVehicleType()
 {
 	return vehicleType;
 }
-double getRentalPrice()
+double Vehicle::getRentalPrice()
 {
 	return rentPrice;
 }
-bool checkAvailability()
+bool Vehicle::checkAvailability()
 {
 	return vehicleStatus;
+}
+void Vehicle::updateAvailability(bool status)
+{
+    vehicleStatus = status;
+}
+void displayAllVehicles(Vehicle car[], int count);
+int main()
+{
+    Vehicle car[10];
+    ifstream input;
+
+    input.open("VehicleData.txt");
+
+    if(!input)
+    {
+        cout << "Unable to open file!" << endl;
+        return 1;
+    }
+
+    string ID, model, type;
+    double price;
+    bool status;
+    int count = 0;
+
+    while(getline(input, ID, ','))
+    {
+        getline(input, model, ',');
+        getline(input, type, ',');
+
+        input >> price;
+        input.ignore();
+
+        input >> status;
+        input.ignore();
+
+        car[count].setVehicleDetails(ID, model, type, price, status);
+        count++;
+    }
+
+    input.close();
+
+    displayAllVehicles(car, count);
+
+    return 0;
+}
+void displayAllVehicles(Vehicle car[], int count)
+{
+    cout << "===== VEHICLE LIST =====" << endl;
+
+    for(int i = 0; i < count; i++)
+    {
+        car[i].displayVehicle();
+        cout << endl;
+    }
 }
