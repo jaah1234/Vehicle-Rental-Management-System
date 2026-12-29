@@ -6,11 +6,13 @@ using namespace std;
 class Vehicle
 {
 	private:
+		//private variables to store vehicle information
 		string vehicleID, vehicleModel, vehicleType;
 		bool vehicleStatus;
 		double rentPrice;
 	
 	public:
+		//set the details of a vehicle
 		void setVehicleDetails(string ID,string model,string type,double price,bool status)
 		{
 			vehicleID = ID;
@@ -23,7 +25,7 @@ class Vehicle
 		string getVehicleModel();
 		string getVehicleType();
 		double getRentalPrice();
-		void displayVehicle()
+		void displayVehicle() //display the details of a vehicle
 		{
 			cout<<"Vehicle ID: "<<vehicleID<<endl;
 			cout<<"Vehicle Model: "<<vehicleModel<<endl;
@@ -43,31 +45,44 @@ class Vehicle
 		void updateAvailability(bool status);
 };
 
+//return the vehicle ID
 string Vehicle::getVehicleID()
 {
 	return vehicleID;
 }
+
+//return the vehicle model
 string Vehicle::getVehicleModel()
 {
 	return vehicleModel;
 }
+
+//return the vehicle type
 string Vehicle::getVehicleType()
 {
 	return vehicleType;
 }
+
+//return the rental price
 double Vehicle::getRentalPrice()
 {
 	return rentPrice;
 }
+
+//check whether the vehicle is available for rent
 bool Vehicle::checkAvailability()
 {
 	return vehicleStatus;
 }
+
+//update the availability status
 void Vehicle::updateAvailability(bool status)
 {
     vehicleStatus = status;
 }
+
 void displayAllVehicles(Vehicle car[], int count);
+
 int main()
 {
     Vehicle car[10];
@@ -107,7 +122,7 @@ int main()
 
     return 0;
 }
-void displayAllVehicles(Vehicle car[], int count)
+void displayAllVehicles(Vehicle car[], int count) //display the details of all the vehicle
 {
     cout << "===== VEHICLE LIST =====" << endl;
 
