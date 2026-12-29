@@ -11,6 +11,19 @@ class Vehicle
 		double rentprice;
 	
 	public:
-		void setVehicleDetails()
+		void setVehicleDetails(string ID,string model,string type,double price,bool status)
+		{
+			vehicleID = ID;
+			vehicleModel = model;
+			vehicleType = type;
+			rentPrice = price;
+			vehicleStatus = status;
+		}
+		string getVehicleID();
+		string getVehicleModel();
+		double getRentalPrice();
+		void displayVehicle();
+		bool checkAvailability();
 		
-}
+};
+
