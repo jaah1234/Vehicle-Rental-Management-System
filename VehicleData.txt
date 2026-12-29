@@ -1,0 +1,11 @@
+
+V001,PeroduaMyvi,Hatchback,100,1
+V002,PeroduaBezza,Sedan,120,1
+V003,PeroduaAlza,MPV,180,1
+V004,HondaCity,Sedan,150,1
+V005,PeroduaAxia,Hatchback,80,1
+V006,ProtonX50,SUV,200,1
+V007,ToyotaVios,Sedan,160,0
+V008,HondaCivic,Sedan,250,1
+V009,ToyotaInnova,MPV,220,0
+V010,PeroduaAtiva,SUV,170,1
