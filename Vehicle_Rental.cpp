@@ -8,7 +8,7 @@ class Vehicle
 	private:
 		string vehicleID, vehicleModel, vehicleType;
 		bool vehicleStatus;
-		double rentprice;
+		double rentPrice;
 	
 	public:
 		void setVehicleDetails(string ID,string model,string type,double price,bool status)
@@ -21,9 +21,30 @@ class Vehicle
 		}
 		string getVehicleID();
 		string getVehicleModel();
+		string getVehicleType();
 		double getRentalPrice();
 		void displayVehicle();
 		bool checkAvailability();
-		
+		void updateAvailability(bool status);
 };
 
+string getVehicleID()
+{
+	return vehicleID;
+}
+string getVehicleModel()
+{
+	return vehicleModel;
+}
+string getVehicleType()
+{
+	return vehicleType;
+}
+double getRentalPrice()
+{
+	return rentPrice;
+}
+bool checkAvailability()
+{
+	return vehicleStatus;
+}
